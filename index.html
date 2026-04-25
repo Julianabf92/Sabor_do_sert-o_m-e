@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sabor do Sertão – Comida Nordestina de Verdade</title>
+<meta name="description" content="Caldos, marmitas, batata recheada e panelada em Luziânia/GO. Delivery pelo WhatsApp. Desde 2022, sabor autêntico nordestino.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Barlow:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --brown-900:#1A0800;
+  --brown-800:#2E1005;
+  --brown-700:#4A1C0A;
+  --brown-600:#6B2D12;
+  --brown-500:#8C3D18;
+  --brown-400:#B05226;
+  --amber:#F5A623;
+  --amber-light:#FDE8B0;
+  --amber-pale:#63481a;
+  --cream:#FDE8B0;
+  --terracotta:#C1440E;
+  --terracotta-light:#F07A50;
+  --sand:#bda36e;
+  --sand-light:#FDE8B0;
+  --green:#4A6E2A;
+  --text-dark:#1A0800;
+  --text-mid:#5A3010;
+  --text-light:#9A6840;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Barlow',sans-serif;background:var(--cream);color:var(--text-dark);overflow-x:hidden}
+
+/* ── HERO ── */
+header{
+  min-height:100vh;
+  background:var(--brown-900);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:3rem 2rem;
+  position:relative;overflow:hidden;
+}
+header::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 70% 60% at 20% 80%, rgba(193,68,14,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 50% at 85% 15%, rgba(245,166,35,0.12) 0%, transparent 55%);
+}
+.grain{
+  position:absolute;inset:0;pointer-events:none;opacity:0.06;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:200px 200px;
+}
+.hero-ring{
+  position:absolute;border-radius:50%;border:1px solid rgba(245,166,35,0.08);
+}
+.ring1{width:600px;height:600px;top:50%;left:50%;transform:translate(-50%,-50%)}
+.ring2{width:900px;height:900px;top:50%;left:50%;transform:translate(-50%,-50%);border-color:rgba(245,166,35,0.04)}
+
+.badge-year{
+  position:relative;z-index:2;
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(245,166,35,0.15);
+  border:1px solid rgba(245,166,35,0.3);
+  color:var(--amber);font-size:0.72rem;font-weight:700;
+  letter-spacing:3px;text-transform:uppercase;padding:5px 16px;
+  border-radius:50px;margin-bottom:1.5rem;
+  animation:fadeUp 0.7s ease both;
+}
+header h1{
+  position:relative;z-index:2;
+  font-family:'Playfair Display',serif;
+  font-size:clamp(3.2rem,10vw,7rem);
+  color:var(--cream);line-height:0.95;
+  margin-bottom:0.4rem;
+  animation:fadeUp 0.8s 0.1s ease both;
+}
+header h1 em{color:var(--amber);font-style:italic}
+.hero-tagline{
+  position:relative;z-index:2;
+  color:var(--sand);font-size:1rem;font-weight:300;letter-spacing:1.5px;
+  margin-bottom:0.8rem;
+  animation:fadeUp 0.8s 0.2s ease both;
+}
+.hero-delivery{
+  position:relative;z-index:2;
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--green);color:#fff;
+  font-size:0.78rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  padding:5px 16px;border-radius:50px;margin-bottom:2.5rem;
+  animation:fadeUp 0.8s 0.3s ease both;
+}
+.hero-btns{
+  position:relative;z-index:2;
+  display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;
+  animation:fadeUp 0.8s 0.4s ease both;
+}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:0.9rem 2rem;border-radius:50px;
+  font-size:0.9rem;font-weight:700;text-decoration:none;
+  border:none;cursor:pointer;transition:transform 0.2s,box-shadow 0.2s;
+  letter-spacing:0.5px;
+}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,0.35)}
+.btn:active{transform:translateY(0)}
+.btn-pedido{background:var(--amber);color:var(--brown-900)}
+.btn-wpp{background:#25D366;color:#fff}
+.btn-local{background:transparent;color:var(--sand);border:1.5px solid rgba(232,213,176,0.4)}
+
+/* ── NAV ── */
+nav{
+  background:var(--brown-800);
+  position:sticky;top:0;z-index:100;
+  display:flex;justify-content:center;flex-wrap:wrap;
+  box-shadow:0 4px 24px rgba(0,0,0,0.5);
+}
+nav a{
+  color:var(--sand);text-decoration:none;
+  font-weight:600;font-size:0.8rem;letter-spacing:1.5px;text-transform:uppercase;
+  padding:0.9rem 1.4rem;transition:color 0.2s,background 0.2s;white-space:nowrap;
+}
+nav a:hover{color:var(--amber);background:rgba(245,166,35,0.08)}
+
+/* ── SECTIONS ── */
+section{padding:5rem 1.5rem}
+.section-inner{max-width:1100px;margin:0 auto}
+.section-label{
+  display:inline-block;font-size:0.7rem;font-weight:700;letter-spacing:3px;
+  text-transform:uppercase;color:var(--amber);margin-bottom:0.6rem;
+}
+.section-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,5vw,3rem);
+  color:var(--brown-700);line-height:1.1;margin-bottom:0.5rem;
+}
+.section-title em{color:var(--terracotta);font-style:italic}
+.section-sub{color:var(--text-mid);font-size:0.95rem;font-weight:300;margin-bottom:3rem}
+.divider{width:50px;height:3px;background:var(--amber);border-radius:3px;margin:0.6rem 0 1rem}
+
+/* ── CARDÁPIO ── */
+.cardapio{background:var(--sand-light)}
+.categories{display:flex;flex-direction:column;gap:3rem}
+.cat-block{}
+.cat-title{
+  font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--brown-700);
+  display:flex;align-items:center;gap:10px;margin-bottom:1rem;padding-bottom:0.7rem;
+  border-bottom:1.5px solid var(--sand);
+}
+.cat-title span{font-size:1.4rem}
+.items-list{display:flex;flex-direction:column;gap:0}
+.item{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:0.9rem 0;border-bottom:1px dashed rgba(160,110,70,0.2);gap:1rem;
+}
+.item:last-child{border-bottom:none}
+.item-left{}
+.item-name{font-family:'Playfair Display',serif;font-size:1rem;color:var(--brown-700);margin-bottom:0.1rem}
+.item-desc{font-size:0.82rem;color:var(--text-light);line-height:1.5}
+.item-price{
+  font-weight:700;font-size:1rem;color:var(--terracotta);
+  white-space:nowrap;background:rgba(193,68,14,0.08);
+  padding:3px 12px;border-radius:50px;
+}
+.marmita-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:0.8rem;margin-top:0.5rem;
+}
+.marmita-card{
+  background:#fff;border:1px solid var(--sand);border-radius:12px;
+  padding:1rem;text-align:center;transition:transform 0.2s,box-shadow 0.2s;
+}
+.marmita-card:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(74,28,10,0.12)}
+.marmita-size{font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--brown-700)}
+.marmita-label{font-size:0.72rem;color:var(--text-light);text-transform:uppercase;letter-spacing:1px}
+.marmita-price{font-weight:700;color:var(--terracotta);font-size:1.05rem;margin-top:0.4rem}
+.marmita-items{font-size:0.75rem;color:var(--text-light);margin-top:0.3rem;line-height:1.5}
+
+/* ── PEDIDO ── */
+.pedido-section{background:var(--brown-900);position:relative;overflow:hidden}
+.pedido-section::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 70% at 80% 50%, rgba(245,166,35,0.07) 0%,transparent 60%),
+             radial-gradient(ellipse 40% 50% at 10% 30%, rgba(193,68,14,0.1) 0%,transparent 50%);
+}
+.pedido-section .section-inner{position:relative;z-index:1;text-align:center}
+.pedido-section .section-title{color:var(--cream)}
+.pedido-section .section-sub{color:var(--sand)}
+.menu-selector{
+  max-width:560px;margin:0 auto 2rem;
+  background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);
+  border-radius:20px;padding:2rem;text-align:left;
+}
+.sel-label{font-size:0.75rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--sand);display:block;margin-bottom:0.6rem}
+.sel-group{margin-bottom:1.2rem}
+select,textarea{
+  width:100%;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);
+  border-radius:10px;padding:0.8rem 1rem;color:#fff;font-size:0.9rem;
+  font-family:'Barlow',sans-serif;transition:border 0.2s;appearance:none;
+}
+select option{background:var(--brown-800);color:#fff}
+textarea{resize:vertical;min-height:90px}
+select:focus,textarea:focus{outline:none;border-color:var(--amber)}
+.qty-row{display:flex;align-items:center;gap:10px;margin-top:0.4rem}
+.qty-btn{
+  width:34px;height:34px;border-radius:50%;
+  background:rgba(245,166,35,0.2);border:1px solid rgba(245,166,35,0.4);
+  color:var(--amber);font-size:1.1rem;font-weight:700;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:background 0.2s;
+}
+.qty-btn:hover{background:rgba(245,166,35,0.35)}
+.qty-val{font-size:1rem;font-weight:700;color:#fff;min-width:20px;text-align:center}
+.cart-list{max-width:560px;margin:0 auto 1.5rem;text-align:left}
+.cart-item-line{
+  display:flex;justify-content:space-between;
+  color:var(--sand);font-size:0.88rem;padding:0.3rem 0;
+  border-bottom:1px dashed rgba(255,255,255,0.1);
+}
+.cart-item-line:last-child{border-bottom:none}
+.cart-total{
+  max-width:560px;margin:0 auto 1.5rem;
+  text-align:right;color:var(--amber);font-size:1.1rem;font-weight:700;
+}
+.btn-fazer-pedido{
+  background:var(--amber);color:var(--brown-900);
+  padding:1rem 2.5rem;border-radius:50px;font-size:1rem;font-weight:700;
+  border:none;cursor:pointer;transition:transform 0.2s,box-shadow 0.2s;letter-spacing:0.5px;
+}
+.btn-fazer-pedido:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(245,166,35,0.4)}
+.empty-cart{color:rgba(255,255,255,0.3);font-size:0.85rem;margin-bottom:1rem}
+
+/* ── CONTATO ── */
+.contato{background:var(--cream)}
+.contato-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:1.2rem;margin-bottom:2.5rem;
+}
+.contato-card{
+  background:#fff;border:1px solid var(--sand);border-radius:16px;
+  padding:1.8rem;text-align:center;transition:transform 0.2s;
+}
+.contato-card:hover{transform:translateY(-4px)}
+.c-icon{font-size:1.8rem;margin-bottom:0.8rem}
+.c-title{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--brown-700);margin-bottom:0.4rem}
+.c-text{font-size:0.88rem;color:var(--text-mid);line-height:1.6}
+.c-text a{color:var(--terracotta);text-decoration:none;font-weight:600}
+.c-text a:hover{text-decoration:underline}
+.map-link{
+  display:inline-flex;align-items:center;gap:6px;margin-top:0.8rem;
+  background:var(--brown-700);color:#fff;padding:6px 16px;border-radius:50px;
+  font-size:0.8rem;font-weight:700;text-decoration:none;transition:background 0.2s;
+}
+.map-link:hover{background:var(--terracotta)}
+.horario-box{
+  background:#fff;border:1px solid var(--sand);border-radius:16px;
+  padding:2rem;max-width:500px;margin:0 auto;
+}
+.h-title{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--brown-700);margin-bottom:1rem;text-align:center}
+.h-row{display:flex;justify-content:space-between;padding:0.45rem 0;border-bottom:1px dashed rgba(160,110,70,0.2);font-size:0.88rem}
+.h-row:last-child{border-bottom:none}
+.h-row span:last-child{font-weight:700;color:var(--terracotta)}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--brown-900);color:var(--sand);
+  text-align:center;padding:3rem 2rem;
+}
+.footer-logo{font-family:'Playfair Display',serif;font-size:2rem;color:var(--amber);margin-bottom:0.3rem}
+.footer-logo em{font-style:italic}
+footer p{font-size:0.82rem;color:rgba(232,213,176,0.5);margin-top:0.3rem}
+footer a{color:#25D366;text-decoration:none}
+
+/* ── WPP FLOAT ── */
+.wpp-float{
+  position:fixed;bottom:1.8rem;right:1.8rem;
+  width:58px;height:58px;background:#25D366;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.6rem;text-decoration:none;
+  box-shadow:0 6px 20px rgba(37,211,102,0.5);
+  transition:transform 0.2s;z-index:999;
+  animation:pulse 2.5s infinite;
+}
+.wpp-float:hover{transform:scale(1.12)}
+
+/* ── TOAST ── */
+#toast{
+  position:fixed;bottom:2rem;left:50%;
+  transform:translateX(-50%) translateY(120px);
+  background:var(--green);color:#fff;
+  padding:0.9rem 2rem;border-radius:50px;font-weight:700;font-size:0.9rem;
+  transition:transform 0.4s;z-index:9999;white-space:nowrap;
+}
+#toast.show{transform:translateX(-50%) translateY(0)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{box-shadow:0 6px 20px rgba(37,211,102,0.5)}50%{box-shadow:0 6px 36px rgba(37,211,102,0.8)}}
+
+@media(max-width:600px){
+  nav{justify-content:flex-start;overflow-x:auto}
+  nav a{font-size:0.72rem;padding:0.8rem 1rem}
+  section{padding:3.5rem 1.2rem}
+  .marmita-grid{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+
+<a href="https://wa.link/vhkgd5" target="_blank" class="wpp-float" title="Fazer pedido pelo WhatsApp">📲</a>
+<div id="toast">✅ Pedido enviado no WhatsApp!</div>
+
+<!-- HERO -->
+<header>
+  <div class="grain"></div>
+  <div class="hero-ring ring1"></div>
+  <div class="hero-ring ring2"></div>
+
+  <div class="badge-year">🌵 Desde 2022 &nbsp;·&nbsp; Sabor Autêntico</div>
+  <h1>Sabor do <em>Sertão</em></h1>
+  <p class="hero-tagline">Comida nordestina de verdade · Feita com amor todo dia</p>
+  <div class="hero-delivery">🛵 Fazemos Delivery</div>
+  <div class="hero-btns">
+    <a href="#pedido" class="btn btn-pedido">🍽 Fazer Pedido</a>
+    <a href="https://wa.link/vhkgd5" target="_blank" class="btn btn-wpp">📱 WhatsApp</a>
+    <a href="#contato" class="btn btn-local">📍 Onde Estamos</a>
+  </div>
+</header>
+
+<nav>
+  <a href="#cardapio">🍲 Cardápio</a>
+  <a href="#pedido">🛒 Pedido</a>
+  <a href="#contato">📍 Contato</a>
+</nav>
+
+<!-- CARDÁPIO -->
+<section class="cardapio" id="cardapio">
+  <div class="section-inner">
+    <span class="section-label">O que preparamos hoje</span>
+    <h2 class="section-title">Nosso <em>Cardápio</em></h2>
+    <div class="divider"></div>
+    <p class="section-sub">Tudo fresquinho, preparado todo dia com ingredientes selecionados</p>
+
+    <div class="categories">
+
+      <!-- CALDOS -->
+      <div class="cat-block">
+        <div class="cat-title"><span>🍲</span> Caldos</div>
+        <div class="items-list">
+          <div class="item">
+            <div class="item-left">
+              <div class="item-name">Caldo de Carne</div>
+              <div class="item-desc">Temperado especial que aquece a alma.</div>
+            </div>
+            <span class="item-price">R$ 10,00</span>
+          </div>
+          <div class="item">
+            <div class="item-left">
+              <div class="item-name">Caldo de quenga</div>
+              <div class="item-desc">Frango desfiado com calabresa e bacon. Leve e reconfortante.</div>
+            </div>
+            <span class="item-price">R$ 10,00</span>
+          </div>
+          <div class="item">
+            <div class="item-left">
+              <div class="item-name">Caldo de Mocotó</div>
+              <div class="item-desc">Gelatinoso e rico em colágeno. Coentro e pimenta de cheiro. Clássico nordestino.</div>
+            </div>
+            <span class="item-price">R$ 10,00</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- MARMITAS -->
+      <div class="cat-block">
+        <div class="cat-title"><span>🥡</span> Marmitas — Arrumadinho</div>
+        <p style="font-size:0.85rem;color:var(--text-light);margin-bottom:1.2rem">Baião de dois · Carne e frango na chapa · Batata frita · Creme de galinha · Vinagrete</p>
+        <div class="marmita-grid">
+          <div class="marmita-card">
+            <div class="marmita-size">P</div>
+            <div class="marmita-label">Pequena</div>
+            <div class="marmita-price">R$ 14,00</div>
+          </div>
+          <div class="marmita-card" style="border-color:var(--amber);border-width:2px;position:relative">
+            <div style="position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--amber);color:var(--brown-900);font-size:0.65rem;font-weight:700;letter-spacing:1px;padding:2px 10px;border-radius:50px;white-space:nowrap">MAIS PEDIDA</div>
+            <div class="marmita-size">M</div>
+            <div class="marmita-label">Média</div>
+            <div class="marmita-price">R$ 18,00</div>
+          </div>
+          <div class="marmita-card">
+            <div class="marmita-size">G</div>
+            <div class="marmita-label">Grande</div>
+            <div class="marmita-price">R$ 22,00</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BATATA E PANELADA -->
+      <div class="cat-block">
+        <div class="cat-title"><span>🥔</span> Especiais</div>
+        <div class="items-list">
+          <div class="item">
+            <div class="item-left">
+              <div class="item-name">Batata Recheada</div>
+              <div class="item-desc">Cheddar cremoso e bacon crocante. Uma explosão de sabor!</div>
+            </div>
+            <span class="item-price">R$ 20,00</span>
+          </div>
+          <div class="item">
+            <div class="item-left">
+              <div class="item-name">Panelada</div>
+              <div class="item-desc">Temperada com cominho, coentro e pimenta de cheiro. Tradicional nordestina.</div>
+            </div>
+            <span class="item-price">R$ 20,00</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PEDIDO VIA WHATSAPP -->
+<section class="pedido-section" id="pedido">
+  <div class="section-inner">
+    <span class="section-label">Peça agora</span>
+    <h2 class="section-title" style="color:var(--cream)">Monte seu <em style="color:var(--amber)">Pedido</em></h2>
+    <div class="divider"></div>
+    <p class="section-sub">Adicione itens e enviaremos direto no WhatsApp</p>
+
+    <div class="menu-selector">
+      <div class="sel-group">
+        <label class="sel-label">Escolha o item</label>
+        <select id="itemSelect">
+          <option value="" disabled selected>Selecione...</option>
+          <optgroup label="🍲 Caldos — R$ 10,00">
+            <option value="Caldo de Carne|10">Caldo de Carne — R$ 10,00</option>
+            <option value="Caldo de Frango|10">Caldo de Frango — R$ 10,00</option>
+            <option value="Caldo de Mocotó|10">Caldo de Mocotó — R$ 10,00</option>
+          </optgroup>
+          <optgroup label="🥡 Marmita Arrumadinho">
+            <option value="Marmita P (Arrumadinho)|14">Marmita P — R$ 14,00</option>
+            <option value="Marmita M (Arrumadinho)|18">Marmita M — R$ 18,00</option>
+            <option value="Marmita G (Arrumadinho)|22">Marmita G — R$ 22,00</option>
+          </optgroup>
+          <optgroup label="🥔 Especiais">
+            <option value="Batata Recheada (Cheddar e Bacon)|20">Batata Recheada — R$ 20,00</option>
+            <option value="Panelada|20">Panelada — R$ 20,00</option>
+          </optgroup>
+        </select>
+      </div>
+      <div class="sel-group">
+        <label class="sel-label">Quantidade</label>
+        <div class="qty-row">
+          <button class="qty-btn" onclick="changeQty(-1)">−</button>
+          <span class="qty-val" id="qtyVal">1</span>
+          <button class="qty-btn" onclick="changeQty(1)">+</button>
+        </div>
+      </div>
+      <button onclick="addItem()" style="width:100%;padding:0.75rem;border-radius:50px;background:rgba(245,166,35,0.2);border:1px solid rgba(245,166,35,0.4);color:var(--amber);font-size:0.88rem;font-weight:700;cursor:pointer;transition:background 0.2s;letter-spacing:0.5px" onmouseover="this.style.background='rgba(245,166,35,0.32)'" onmouseout="this.style.background='rgba(245,166,35,0.2)'">+ Adicionar ao pedido</button>
+    </div>
+
+    <div class="cart-list" id="cartList">
+      <p class="empty-cart" id="emptyMsg">Nenhum item ainda. Adicione algo acima! 🌵</p>
+    </div>
+    <div class="cart-total" id="cartTotal" style="display:none"></div>
+
+    <div style="max-width:560px;margin:0 auto 1.5rem">
+      <div class="sel-group">
+        <label class="sel-label" style="color:var(--sand);display:block;margin-bottom:0.5rem">Observações (opcional)</label>
+        <textarea id="obs" placeholder="Algum detalhe? Ex: sem pimenta, endereço de entrega, ponto da carne..."></textarea>
+      </div>
+    </div>
+
+    <button class="btn-fazer-pedido" id="btnPedido" onclick="enviarPedido()">📱 Enviar Pedido pelo WhatsApp</button>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="contato" id="contato">
+  <div class="section-inner">
+    <span class="section-label">Venha nos visitar</span>
+    <h2 class="section-title">Onde <em>Estamos</em></h2>
+    <div class="divider"></div>
+    <p class="section-sub">Atendemos presencialmente e também fazemos delivery</p>
+
+    <div class="contato-grid">
+      <div class="contato-card">
+        <div class="c-icon">📞</div>
+        <div class="c-title">Telefone & WhatsApp</div>
+        <div class="c-text">
+          <a href="tel:+5561982392806">(61) 98239-2806</a><br>
+          <a href="https://wa.link/vhkgd5" target="_blank">💬 Abrir WhatsApp</a>
+        </div>
+      </div>
+      <div class="contato-card">
+        <div class="c-icon">📍</div>
+        <div class="c-title">Endereço</div>
+        <div class="c-text">
+          Av. Doutor Dantom Jobim<br>
+          Quadra 38, Lote 46<br>
+          Em frente à quadra da torre<br>
+          <strong>Jardim Ingá – Luziânia/GO</strong>
+          <br>
+          <a href="https://maps.app.goo.gl/rYTU5a8mxTd9yxwL8" target="_blank" class="map-link">🗺 Ver no Google Maps</a>
+        </div>
+      </div>
+      <div class="contato-card">
+        <div class="c-icon">🕐</div>
+        <div class="c-title">Horário</div>
+        <div class="horario-box" style="border:none;padding:0;background:transparent">
+          <div class="h-row"><span>Seg – Sex</span><span>18h – 22h</span></div>
+          <div class="h-row"><span>Sábado</span><span>18h – 23h</span></div>
+          <div class="h-row"><span>Domingo</span><span>Consulte</span></div>
+          <div class="h-row"><span>Feriados</span><span>18h – 23h</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">🌵 Sabor do <em>Sertão</em></div>
+  <p>Comida nordestina com amor e tradição · Desde 2022</p>
+  <p style="margin-top:0.8rem">
+    📞 <a href="tel:+5561982392806" style="color:var(--sand)">(61) 98239-2806</a> &nbsp;·&nbsp;
+    📱 <a href="https://wa.link/vhkgd5" target="_blank">WhatsApp</a> &nbsp;·&nbsp;
+    📍 Jardim Ingá, Luziânia/GO
+  </p>
+  <p style="margin-top:1.5rem;opacity:0.35;font-size:0.75rem">© 2025 Sabor do Sertão · Todos os direitos reservados</p>
+</footer>
+
+<script>
+  let qty = 1;
+  let cart = [];
+
+  function changeQty(d) {
+    qty = Math.max(1, qty + d);
+    document.getElementById('qtyVal').textContent = qty;
+  }
+
+  function addItem() {
+    const sel = document.getElementById('itemSelect');
+    if (!sel.value) { alert('Selecione um item primeiro!'); return; }
+    const [name, price] = sel.value.split('|');
+    const existing = cart.find(i => i.name === name);
+    if (existing) { existing.qty += qty; }
+    else { cart.push({ name, price: parseFloat(price), qty }); }
+    qty = 1;
+    document.getElementById('qtyVal').textContent = 1;
+    sel.value = '';
+    renderCart();
+  }
+
+  function removeItem(idx) {
+    cart.splice(idx, 1);
+    renderCart();
+  }
+
+  function renderCart() {
+    const list = document.getElementById('cartList');
+    const total = document.getElementById('cartTotal');
+    const empty = document.getElementById('emptyMsg');
+    list.innerHTML = '';
+    if (cart.length === 0) {
+      list.innerHTML = '<p class="empty-cart" id="emptyMsg">Nenhum item ainda. Adicione algo acima! 🌵</p>';
+      total.style.display = 'none';
+      return;
+    }
+    let sum = 0;
+    cart.forEach((item, i) => {
+      const subtotal = item.price * item.qty;
+      sum += subtotal;
+      const div = document.createElement('div');
+      div.className = 'cart-item-line';
+      div.innerHTML = `<span>${item.qty}x ${item.name}</span><span style="display:flex;align-items:center;gap:10px"><span>R$ ${subtotal.toFixed(2).replace('.',',')}</span><button onclick="removeItem(${i})" style="background:rgba(226,75,74,0.2);border:none;color:#F09595;border-radius:50%;width:20px;height:20px;cursor:pointer;font-size:0.8rem;display:flex;align-items:center;justify-content:center">×</button></span>`;
+      list.appendChild(div);
+    });
+    total.style.display = 'block';
+    total.textContent = `Total: R$ ${sum.toFixed(2).replace('.',',')}`;
+  }
+
+  function enviarPedido() {
+    if (cart.length === 0) { alert('Adicione pelo menos um item ao pedido!'); return; }
+    const obs = document.getElementById('obs').value.trim();
+    let msg = '🌵 *Olá, Sabor do Sertão!* Gostaria de fazer um pedido:\n\n';
+    cart.forEach(item => {
+      msg += `• ${item.qty}x ${item.name} — R$ ${(item.price * item.qty).toFixed(2).replace('.',',')}\n`;
+});
+    const total = cart.reduce((s,i)=>s+(i.price*i.qty),0);
+    msg += `\n💰 *Total: R$ ${total.toFixed(2).replace('.',',')}*`;
+    if (obs) msg += `\n\n📝 Obs: ${obs}`;
+    msg += '\n\nAguardo confirmação! 😊';
+    const url = 'https://wa.me/5561982392806?text=' + encodeURIComponent(msg);
+    window.open(url, '_blank');
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(()=>toast.classList.remove('show'), 3500);
+  }
+</script>
+</body>
+</html>
